@@ -40,7 +40,7 @@ const ibmPlex = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "تاباباتي | لوحة التحكم",
+  title: "طاباباتي | لوحة التحكم",
   description: "نظام إدارة الرعاية الطبية",
 };
 
@@ -52,11 +52,13 @@ export default function RootLayout({
   return (
     <html
       lang="ar"
-      className={`${readex.variable} h-full antialiased`}
+      className={`${tajawal.variable} h-full antialiased`}
       dir="rtl"
     >
       {/* Apply the font class to the body */}
-      <body className={`${readex.className} min-h-full flex flex-col bg-[#f4f7fe]`}>
+      <body
+        className={`${tajawal.className} min-h-full flex flex-col bg-[#f4f7fe]`}
+      >
         {children}
       </body>
     </html>

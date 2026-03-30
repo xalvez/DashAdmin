@@ -3,7 +3,7 @@ import UserGrid from "@/components/mainpage/UserGrid";
 
 export default function Dashboard() {
   return (
-    <div className="space-y-10">
+    <div className="space-y-4">
       {/* Section: Statistics */}
       <section>
         <Statistics />

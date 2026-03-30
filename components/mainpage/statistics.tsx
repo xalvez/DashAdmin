@@ -41,8 +41,8 @@ export default function Statistics() {
   ];
 
   return (
-    <section className="w-full mb-10" dir="rtl">
-      <h2 className="text-2xl font-bold mb-6 text-black">إحصائيات عامة</h2>
+    <section className="w-full" dir="rtl">
+      <h2 className="text-2xl font-bold mb-3 text-black">إحصائيات عامة</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
         {stats.map((stat, index) => (
           <div
