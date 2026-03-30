@@ -1,0 +1,81 @@
+import { Users, Calendar, Activity, TrendingUp } from "lucide-react";
+
+export default function Statistics() {
+  const stats = [
+    {
+      title: "إجمالي الأطباء",
+      value: "211",
+      label: "+١٢ طبيب هذا الشهر",
+      icon: Users,
+      color: "text-blue-600",
+      bgColor: "bg-blue-50",
+      borderColor: "hover:border-blue-600",
+    },
+    {
+      title: "المواعيد اليوم",
+      value: "٤٢",
+      label: "٥ مواعيد قيد الانتظار",
+      icon: Calendar,
+      color: "text-purple-600",
+      bgColor: "bg-purple-50",
+      borderColor: "hover:border-purple-600",
+    },
+    {
+      title: "المرضى النشطون",
+      value: "١,٢٤٠",
+      label: "زيادة بنسبة ١٥٪",
+      icon: Activity,
+      color: "text-emerald-600",
+      bgColor: "bg-emerald-50",
+      borderColor: "hover:border-emerald-600",
+    },
+    {
+      title: "إجمالي الحجوزات",
+      value: "٨,٩٠٢",
+      label: "منذ بداية العام",
+      icon: TrendingUp,
+      color: "text-amber-600",
+      bgColor: "bg-amber-50",
+      borderColor: "hover:border-amber-600",
+    },
+  ];
+
+  return (
+    <section className="w-full mb-10" dir="rtl">
+      <h2 className="text-2xl font-bold mb-6 text-black">إحصائيات عامة</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+        {stats.map((stat, index) => (
+          <div
+            key={index}
+            className={`relative overflow-hidden h-36 p-6 bg-white rounded-2xl border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-md ${stat.borderColor} group`}
+          >
+            {/* Background Decorative Icon */}
+            <stat.icon 
+              size={100} 
+              strokeWidth={0.5} 
+              className={`absolute -left-4 -top-4 opacity-[0.05] transition-transform group-hover:scale-110 ${stat.color}`} 
+            />
+
+            <div className="flex justify-between items-start relative z-10">
+              <span className="text-xs font-bold text-gray-400 tracking-widest">
+                {stat.title}
+              </span>
+              <div className={`p-2 rounded-xl transition-colors ${stat.bgColor} ${stat.color}`}>
+                <stat.icon size={20} />
+              </div>
+            </div>
+
+            <div className="relative z-10 mt-2">
+              <h4 className="text-3xl  text-black leading-none mb-1">
+                {stat.value}
+              </h4>
+              <p className="text-[11px] text-gray-500 font-medium bg-gray-50 inline-block px-2 py-0.5 rounded-md">
+                {stat.label}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
