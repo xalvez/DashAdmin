@@ -11,7 +11,7 @@ export default function Sidebar() {
 
   const links = [
     { name: "لوحة التحكم", path: "/dashboard", icon: <LayoutDashboard size={20} /> },
-    { name: "المستخدمين", path: "/dashboard/users", icon: <Users size={20} /> },
+    { name: "الاطباء", path: "/dashboard/users", icon: <Users size={20} /> },
     { name: "الأسئلة", path: "/dashboard/questions", icon: <MessageSquare size={20} /> },
     { name: "الوسائط", path: "/dashboard/media", icon: <ImageIcon size={20} /> },
   ];

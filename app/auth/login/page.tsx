@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Mail, Lock, LogIn, Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { User, Phone, Lock, LogIn, Eye, EyeOff, ShieldCheck, ArrowRight } from "lucide-react";
 
 export default function Login() {
   const router = useRouter();
@@ -21,130 +21,94 @@ export default function Login() {
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center bg-[#f8fbff] p-4 lg:p-8"
+      className="min-h-screen flex items-center justify-center bg-[#f0f7ff] p-6"
       dir="rtl"
     >
-      <div className="w-full max-w-5xl bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row min-h-[600px]">
-        {/* Right Side: Branding (Visible on Tablet/Desktop) */}
-        <div className="hidden md:flex md:w-1/2 bg-[#0f2a44] p-12 flex-col justify-between text-white relative overflow-hidden">
-          {/* Decorative Circles to match modern dashboard style */}
-          <div className="absolute top-[-10%] left-[-10%] w-64 h-64 bg-white/5 rounded-full" />
-          <div className="absolute bottom-[-5%] right-[-5%] w-48 h-48 bg-cyan-500/10 rounded-full" />
+      {/* Background Decorative Elements */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-cyan-100 rounded-full blur-3xl opacity-50" />
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-50" />
+      </div>
 
-          <div className="relative z-10">
-            <div className="flex items-center gap-2 mb-8">
-              <div className="p-2 bg-cyan-500 rounded-lg">
-                <ShieldCheck size={24} className="text-white" />
-              </div>
-              <h2 className="text-2xl font-bold tracking-tight">تاباباتي</h2>
-            </div>
-            <h1 className="text-4xl font-black leading-tight mb-4">
-              إدارة الرعاية <br /> الطبية بكل سهولة.
-            </h1>
-            <p className="text-blue-100/70 text-lg max-w-xs">
-              منصة متكاملة لإدارة الأطباء، المرضى، والمواعيد في مكان واحد.
-            </p>
+      <div className="w-full max-w-120 z-10">
+ 
+
+        {/* Form Card */}
+        <div className="bg-white/80 backdrop-blur-md rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white p-8 md:p-10">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-gray-800">تسجيل الدخول</h2>
+            <p className="text-gray-500 text-sm mt-1">أدخل بياناتك للمتابعة إلى لوحة التحكم</p>
           </div>
 
-          <div className="relative z-10 text-sm text-blue-100/50">
-            © ٢٠٢٦ تاباباتي. جميع الحقوق محفوظة.
-          </div>
-        </div>
-
-        {/* Left Side: Form */}
-        <div className="w-full md:w-1/2 p-8 lg:p-16 flex flex-col justify-center">
-          <div className="max-w-md mx-auto w-full">
-            <div className="mb-10">
-              <h2 className="text-3xl font-black text-[#0f2a44] mb-2">
-                مرحباً بعودتك
-              </h2>
-              <p className="text-gray-400 font-medium">
-                الرجاء إدخال بيانات الاعتماد للوصول
-              </p>
+          <form onSubmit={handleLogin} className="space-y-5">
+            {/* Full Name */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mr-1">الاسم الكامل</label>
+              <div className="relative">
+                <User className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input
+                  type="text"
+                  placeholder="اسم المستخدم"
+                  className="w-full pr-12 pl-4 py-3.5 bg-gray-50/50 border border-gray-100 rounded-xl focus:bg-white focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all outline-none text-gray-900"
+                  required
+                />
+              </div>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-6">
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-700 mr-1">
-                  البريد الإلكتروني
-                </label>
-                <div className="relative group">
-                  <Mail className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-cyan-600 transition-colors w-5 h-5" />
-                  <input
-                    type="email"
-                    placeholder="example@mail.com"
-                    className="w-full pr-12 pl-4 py-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all outline-none text-gray-900 font-medium"
-                    required
-                  />
-                </div>
+            {/* Mobile Number */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mr-1">رقم الجوال</label>
+              <div className="relative">
+                <Phone className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input
+                  type="tel"
+                  placeholder="09xxxxxxxx"
+                  dir="ltr"
+                  className="w-full pr-12 pl-4 py-3.5 bg-gray-50/50 border border-gray-100 rounded-xl focus:bg-white focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all outline-none text-gray-900 text-right"
+                  required
+                />
               </div>
+            </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-700 mr-1">
-                  كلمة المرور
-                </label>
-                <div className="relative group">
-                  <Lock className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-cyan-600 transition-colors w-5 h-5" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="••••••••"
-                    className="w-full pr-12 pl-12 py-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all outline-none text-gray-900 font-medium"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-cyan-600 transition-colors"
-                  >
-                    {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-                  </button>
-                </div>
+            {/* Password */}
+            <div className="space-y-1.5">
+              <div className="flex justify-between items-center mr-1">
+                <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">كلمة المرور</label>
+                <a href="#" className="text-xs font-bold text-cyan-600 hover:text-[#0f2a44]">نسيت الكلمة؟</a>
               </div>
-
-              <div className="flex items-center justify-between">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 rounded border-gray-300 text-cyan-600 focus:ring-cyan-500"
-                  />
-                  <span className="text-sm font-bold text-gray-600">
-                    تذكرني
-                  </span>
-                </label>
-                <a
-                  href="#"
-                  className="text-sm font-bold text-cyan-600 hover:text-[#0f2a44] transition-colors"
+              <div className="relative">
+                <Lock className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  className="w-full pr-12 pl-12 py-3.5 bg-gray-50/50 border border-gray-100 rounded-xl focus:bg-white focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all outline-none text-gray-900"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-cyan-600"
                 >
-                  نسيت كلمة المرور؟
-                </a>
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
               </div>
+            </div>
 
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full bg-[#0f2a44] text-white py-4 rounded-2xl font-bold hover:bg-[#1a3a5a] active:scale-[0.98] transition-all disabled:opacity-70 flex items-center justify-center gap-3 shadow-lg shadow-blue-900/10 mt-4"
-              >
-                {isLoading ? (
-                  <div className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <span className="text-lg">دخول</span>
-                    <LogIn size={20} />
-                  </>
-                )}
-              </button>
-            </form>
-
-            <p className="text-center text-gray-500 mt-10 font-medium">
-              ليس لديك حساب؟{" "}
-              <a
-                href="#"
-                className="text-cyan-600 font-bold hover:underline underline-offset-4"
-              >
-                تواصل مع الإدارة
-              </a>
-            </p>
-          </div>
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full bg-[#0f2a44] text-white py-4 rounded-xl font-bold hover:bg-[#1a3a5a] active:scale-[0.99] transition-all disabled:opacity-70 flex items-center justify-center gap-2 shadow-lg shadow-blue-900/20 mt-6"
+            >
+              {isLoading ? (
+                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : (
+                <>
+                  <span>دخول للنظام</span>
+                  <ArrowRight size={18} className="rotate-180" />
+                </>
+              )}
+            </button>
+          </form>
         </div>
       </div>
     </div>

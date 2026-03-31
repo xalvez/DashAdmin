@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 // Import Cairo instead of Geist
-import { Cairo } from "next/font/google";
+import { Cairo, Inter } from "next/font/google";
 import { Tajawal } from "next/font/google";
 import { Almarai } from "next/font/google";
 import { Readex_Pro } from "next/font/google";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+
 
 // Configure Cairo
 const cairo = Cairo({
@@ -52,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="ar"
-      className={`${tajawal.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", tajawal.variable, "font-sans", inter.variable)}
       dir="rtl"
     >
       {/* Apply the font class to the body */}
