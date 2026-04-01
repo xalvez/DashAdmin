@@ -1,7 +1,7 @@
 // components/dashboard/sidebar.tsx
 "use client";
 import { useRouter, usePathname } from "next/navigation";
-import { LayoutDashboard, Users, MessageSquare, Image as ImageIcon, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, Users, Stethoscope , MessageSquare, Image as ImageIcon, LogOut, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 export default function Sidebar() {
@@ -11,7 +11,7 @@ export default function Sidebar() {
 
   const links = [
     { name: "لوحة التحكم", path: "/dashboard", icon: <LayoutDashboard size={20} /> },
-    { name: "الاطباء", path: "/dashboard/users", icon: <Users size={20} /> },
+    { name: "الاطباء", path: "/dashboard/doctors", icon: <Stethoscope size={20} /> },
     { name: "الأسئلة", path: "/dashboard/questions", icon: <MessageSquare size={20} /> },
     { name: "الوسائط", path: "/dashboard/media", icon: <ImageIcon size={20} /> },
   ];
