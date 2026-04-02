@@ -48,7 +48,7 @@ export function DashboardFilters({
           <button
             key={tab.id}
             onClick={() => onStatusChange(tab.id)}
-            className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${
+            className={`px-6 py-2.5 rounded-xl text-sm font-bold cursor-pointer transition-all ${
               activeStatus === tab.id
                 ? "bg-gray-100 text-black shadow-inner"
                 : "text-gray-400 hover:text-gray-600 hover:bg-gray-50/50"
@@ -63,7 +63,7 @@ export function DashboardFilters({
         <Popover>
           <PopoverTrigger asChild>
             <button
-              className={`flex items-center justify-center w-12 h-12 bg-white rounded-2xl shadow-sm transition-all border-none ${
+              className={`flex items-center justify-center w-12 h-12 cursor-pointer bg-white rounded-2xl shadow-sm transition-all border-none ${
                 selectedDate
                   ? "text-[#14b8a6] ring-2 ring-[#14b8a6]/10"
                   : "text-gray-400 hover:text-[#14b8a6]"
@@ -89,7 +89,7 @@ export function DashboardFilters({
           defaultValue="newest"
           onValueChange={(val) => onSortChange(val as "newest" | "oldest")}
         >
-          <SelectTrigger className="w-45 bg-white border-none rounded-2xl h-12 shadow-sm font-bold px-4 focus:ring-0">
+          <SelectTrigger className="w-45 bg-white border-none rounded-2xl h-12 shadow-sm font-bold px-4 focus:ring-0 cursor-pointer">
             <SelectValue placeholder="ترتيب حسب" />
           </SelectTrigger>
           <SelectContent className="rounded-2xl border-none shadow-xl">

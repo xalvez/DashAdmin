@@ -82,20 +82,19 @@ export default function QuestionsPage() {
   }, [statusFilter, sortOrder, selectedDate]);
 
   return (
-    <div className="min-h-screen bg-gray-50/50 p-6 lg:p-10" dir="rtl">
-      <div className="max-w-5xl mx-auto">
+    <div className="min-h-screen bg-gray-50/50  lg:p-10" dir="rtl">
+      <div className=" mx-auto">
         
         {/* HEADER */}
-        <div className="mb-10">
+        <div className="mb-3">
           <h1 className="text-4xl font-black text-slate-900 flex items-center gap-3">
             <HelpCircle className="text-[#14b8a6]" size={36} />
             أسئلة المستخدمين
           </h1>
-          <p className="text-slate-500 font-bold mt-2">إدارة والرد على استفسارات المرضى الصحية</p>
         </div>
 
         {/* FILTERS */}
-        <div className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-100 mb-8">
+        <div className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-100 mb-5">
           <DashboardFilters 
             tabs={questionTabs}
             activeStatus={statusFilter}

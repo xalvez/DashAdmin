@@ -4,12 +4,10 @@ import { motion } from "framer-motion";
 import {
   MapPin,
   Briefcase,
-  ExternalLink,
-  Award,
   ChevronLeft,
+  ShieldCheck,
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
 
 interface DoctorProps {
   name: string;
@@ -32,72 +30,77 @@ export function DoctorCard({
 }: DoctorProps) {
   return (
     <motion.div
-      whileHover={{ y: -8 }}
-      transition={{ type: "spring", stiffness: 300 }}
-      className="group relative bg-white p-6 rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-xl hover:border-cyan-200 transition-all duration-500 flex flex-col justify-between min-h-[320px] w-full"
+      className="group relative bg-white rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col w-full   mx-auto"
       dir="rtl"
     >
-      {/* 1. Profile Header */}
-      <div className="flex items-start gap-4">
-        <div className="relative shrink-0">
-          <div className="w-20 h-20 rounded-3xl overflow-hidden ring-4 ring-slate-50 group-hover:ring-cyan-50 transition-all">
-            <img
-              src={image || `https://i.pravatar.cc/150?u=${name}`}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              alt={name}
-            />
+      {/* 1. Header Section - Increased Padding & Avatar Size */}
+      <div className="p-4 pb-0">
+        <div className="flex items-center gap-3">
+          <div className="relative shrink-0">
+            <div className="w-14 h-14 rounded-2xl overflow-hidden ring-4 ring-slate-50 group-hover:ring-cyan-50 transition-all shadow-sm">
+              <img
+                src={image || `https://i.pravatar.cc/150?u=${name}`}
+                className="w-full h-full object-cover"
+                alt={name}
+              />
+            </div>
+            <div className="absolute -bottom-0.5 -left-0.5 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full shadow-sm" />
           </div>
-          <div className="absolute -bottom-1 -left-1 w-6 h-6 bg-emerald-500 border-4 border-white rounded-full shadow-sm" />
-        </div>
 
-        <div className="flex-1 pt-1">
-          <h3 className="font-black text-lg text-[#0f2a44] leading-tight group-hover:text-cyan-600 transition-colors">
-            {name}
-          </h3>
-          <p className="text-xs font-bold text-slate-400 mt-1 flex items-center gap-1">
-            <Briefcase size={12} className="text-cyan-500" />
-            {experience}
-          </p>
-          <Badge className="mt-3 bg-cyan-50 text-cyan-600 hover:bg-cyan-100 border-none font-bold px-3 py-1 rounded-lg text-[10px] uppercase">
-            {specialty}
-          </Badge>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-1">
+              <h3 className="font-black text-sm text-[#0f2a44] truncate group-hover:text-cyan-600 transition-colors">
+                {name}
+              </h3>
+              <ShieldCheck size={12} className="text-cyan-500 shrink-0" />
+            </div>
+            <p className="text-[10px] font-black text-cyan-600 uppercase tracking-wide mt-0.5">
+              {specialty}
+            </p>
+          </div>
         </div>
       </div>
-      {/* 2. Metadata Section (Optional Location) */}
-      {location && (
-        <div className="flex items-center gap-2 mt-4 text-slate-500">
-          <MapPin size={14} className="text-slate-300" />
-          <span className="text-xs font-bold">{location}</span>
-        </div>
-      )}
-      {/* 3. Unified Progress Section */}
-      <div className="mt-6 space-y-3 bg-slate-50/50 p-4 rounded-2xl border border-dashed border-slate-200">
-        <div className="flex justify-between items-center">
-          <p className="text-[10px] font-black text-slate-500 uppercase tracking-wider">
-            اكتمال الملف
-          </p>
-          <span className="text-xs font-black text-cyan-600 bg-white px-2 py-0.5 rounded-md shadow-sm">
-            {progress}%
-          </span>
-        </div>
-        <Progress
-          value={progress}
-          className="h-2 bg-white rounded-full overflow-hidden border border-slate-100"
-        />
-      </div>
-      {/* 4. Modern Action Button */}
 
-      <button
-        type="button"
-        onClick={(e) => {
-          e.preventDefault();
-          if (onClick) onClick(); // 2. Call the passed function here
-        }}
-        className="mt-6 w-full bg-[#0f2a44] hover:bg-cyan-600 text-white py-3.5 rounded-[1.5rem] text-xs font-black flex items-center justify-center gap-2 transition-all"
-      >
-        <span>زيارة الملف الشخصي</span>
-        <ChevronLeft size={16} />
-      </button>
+      {/* 2. Info Bar - Balanced Spacing */}
+      <div className="px-4 pt-3 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
+            <Briefcase size={12} className="text-slate-300" />
+            <span className="text-[10px] font-bold text-slate-400">{experience}</span>
+          </div>
+          {location && (
+            <div className="flex items-center gap-1.5 border-r border-slate-100 pr-3">
+              <MapPin size={12} className="text-slate-300" />
+              <span className="text-[10px] font-bold text-slate-400 truncate max-w-20">{location}</span>
+            </div>
+          )}
+        </div>
+        <span className="text-[10px] font-black text-cyan-700 bg-cyan-50/50 px-2 py-0.5 rounded-lg">
+          {progress}%
+        </span>
+      </div>
+
+      {/* 3. Progress Bar Section */}
+      <div className="px-4 mt-3">
+        <div className="bg-slate-50/50 p-2 rounded-full px-3 border border-slate-100/50">
+          <Progress value={progress} className="h-1 bg-white rounded-full" />
+        </div>
+      </div>
+
+      {/* 4. Action Button - Larger Padding for Better Interaction */}
+      <div className="p-4 mt-2">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            if (onClick) onClick();
+          }}
+          className="w-full bg-[#0f2a44] hover:bg-cyan-600 text-white py-3 rounded-xl text-[10px] font-black flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer shadow-md shadow-slate-100"
+        >
+          <span>زيارة الملف الشخصي</span>
+          <ChevronLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
+        </button>
+      </div>
     </motion.div>
   );
 }

@@ -18,9 +18,10 @@ interface GalleryViewProps {
   sortOrder: "newest" | "oldest";
   status?: "pending" | "accepted" | "refused";
   doctorId: string;
+  style?: React.CSSProperties; 
 }
 
-export default function GalleryView({ sortOrder, status, doctorId }: GalleryViewProps) {
+export default function GalleryView({ sortOrder, style , status, doctorId }: GalleryViewProps) {
   const [mounted, setMounted] = useState(false);
   
   const MOCK_GALLERY: GalleryItem[] = [
@@ -70,7 +71,7 @@ export default function GalleryView({ sortOrder, status, doctorId }: GalleryView
   if (!mounted) return null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" style={style} >
       <AnimatePresence>
         {sorted.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

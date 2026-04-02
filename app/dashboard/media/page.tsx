@@ -11,7 +11,7 @@ import PostsView from "@/components/media/PostsView";
 import GalleryView from "@/components/media/GalleryView";
 
 // 2. IMPORT CENTRAL DATA
-import { MOCK_DOCTORS, Doctor } from "@/app/dashboard/doctors/data"; 
+import { MOCK_DOCTORS, Doctor } from "@/app/dashboard/doctors/data";
 
 // 3. DEFINE TYPES
 type StatusFilter = "pending" | "accepted" | "refused" | "all";
@@ -19,11 +19,11 @@ type ViewType = "posts" | "gallery";
 
 export default function AdminMediaDashboard() {
   // Use a string state for the ID to simplify filtering logic
-  const [selectedDocId, setSelectedDocId] = useState<string>("all");
+  const [selectedDocId, setSelectedDocId] = useState<string>("pending");
   const [view, setView] = useState<ViewType>("posts");
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("pending");
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
-  
+
   // FIXED: Added date state to satisfy the "missing property" error in DashboardFilters
   const [dateFilter, setDateFilter] = useState<Date | undefined>(undefined);
 
@@ -35,15 +35,17 @@ export default function AdminMediaDashboard() {
   ];
 
   // Logic to find name for the UI indicator
-  const currentDoctorName = selectedDocId === "all" 
-    ? "الكل" 
-    : MOCK_DOCTORS.find((d) => d.id === selectedDocId)?.name;
+  const currentDoctorName =
+    selectedDocId === "pending"
+      ? mediaTabs.find((d) => d.id === statusFilter)?.label
+      : MOCK_DOCTORS.find((d) => d.id === selectedDocId)?.name;
 
   return (
-    <div className="min-h-screen bg-gray-50/50 p-6 lg:p-10" dir="rtl">
-      <div className="max-w-[1600px] mx-auto">
+    <div className="min-h-screen bg-gray-50/50" dir="rtl">
+
+      <div className="max-w-400 mx-auto">
         {/* HEADER */}
-        <div className="mb-10">
+        <div className="mb-3">
           <h1 className="text-4xl font-black text-slate-900">إدارة المحتوى</h1>
           <p className="text-slate-500 font-bold mt-2">
             مراجعة المنشورات والوسائط المرفوعة من قبل الأطباء
@@ -53,12 +55,12 @@ export default function AdminMediaDashboard() {
         <div className="flex flex-col xl:flex-row-reverse gap-8 items-start">
           {/* SIDEBAR: Pass MOCK_DOCTORS and handle the object-to-id conversion */}
           <aside className="w-full xl:w-96 shrink-0 sticky top-10">
-             <DoctorActivitySidebar
-                activeDoctors={MOCK_DOCTORS}
-                selectedId={selectedDocId}
-                // FIX: This takes the Doctor object from sidebar and extracts the string ID
-                onSelectDoctor={(doctor: Doctor) => setSelectedDocId(doctor.id)}
-              />
+            <DoctorActivitySidebar
+              activeDoctors={MOCK_DOCTORS}
+              selectedId={selectedDocId}
+              // FIX: This takes the Doctor object from sidebar and extracts the string ID
+              onSelectDoctor={(doctor: Doctor) => setSelectedDocId(doctor.id)}
+            />
           </aside>
 
           {/* MAIN CONTENT */}
@@ -69,7 +71,9 @@ export default function AdminMediaDashboard() {
                   <button
                     onClick={() => setView("posts")}
                     className={`flex-1 md:flex-none px-8 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
-                      view === "posts" ? "bg-white text-slate-900 shadow-sm" : "text-slate-400"
+                      view === "posts"
+                        ? "bg-white text-slate-900 shadow-sm"
+                        : "text-slate-400"
                     }`}
                   >
                     <LayoutGrid size={18} /> المنشورات
@@ -77,7 +81,9 @@ export default function AdminMediaDashboard() {
                   <button
                     onClick={() => setView("gallery")}
                     className={`flex-1 md:flex-none px-8 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
-                      view === "gallery" ? "bg-white text-slate-900 shadow-sm" : "text-slate-400"
+                      view === "gallery"
+                        ? "bg-white text-slate-900 shadow-sm"
+                        : "text-slate-400"
                     }`}
                   >
                     <ImageIcon size={18} /> المعرض
@@ -85,7 +91,8 @@ export default function AdminMediaDashboard() {
                 </div>
 
                 <div className="text-sm font-bold text-cyan-600 bg-cyan-50 px-5 py-2.5 rounded-xl border border-cyan-100">
-                  عرض محتوى: <span className="text-slate-900">{currentDoctorName}</span>
+                  عرض محتوى:{" "}
+                  <span className="text-slate-900">{currentDoctorName}</span>
                 </div>
               </div>
 
@@ -96,7 +103,7 @@ export default function AdminMediaDashboard() {
                 onStatusChange={(val) => setStatusFilter(val as StatusFilter)}
                 onSortChange={setSortOrder}
                 onDateChange={setDateFilter}
-                selectedDate={dateFilter} 
+                selectedDate={dateFilter}
               />
             </div>
 
@@ -107,19 +114,24 @@ export default function AdminMediaDashboard() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                className="min-h-[400px]"
+                className="min-h-100"
               >
                 {view === "posts" ? (
                   <PostsView
                     sortOrder={sortOrder}
-                    status={statusFilter === "all" ? undefined : (statusFilter as any)}
-                    // FIX: Ensure a string is always passed, never undefined
+                    status={
+                      statusFilter === "all" ? undefined : (statusFilter as any)
+                    }
+                    //Ensure a string is always passed, never undefined
                     doctorId={selectedDocId ?? "all"}
                   />
                 ) : (
                   <GalleryView
                     sortOrder={sortOrder}
-                    status={statusFilter === "all" ? undefined : (statusFilter as any)}
+                    style={{ height: "500px" }} 
+                    status={
+                      statusFilter === "all" ? undefined : (statusFilter as any)
+                    }
                     doctorId={selectedDocId ?? "all"}
                   />
                 )}
