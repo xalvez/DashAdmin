@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 interface ActionButtonsProps {
   onAccept: () => void;
   onRefuse: () => void;
-  status?: "pending" | "approved" | "refused" | "all"
+  status?: "pending" | "approved" | "rejected" | "all";
   variant?: "full" | "icon";
   size?: "sm" | "md" | "lg";
 }

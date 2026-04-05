@@ -36,7 +36,7 @@ export default function UserGrid({ onDoctorClick }: UserGridProps) {
     const fetchDoctors = async () => {
       try {
         setLoading(true);
-        const token = localStorage.getItem("token");
+        const token = localStorage.getItem("accessToken");
         const response = await fetch(
           `${process.env.NEXT_PUBLIC_APPROVED_DOCTORS_API_URL}/admin/doctors?status=approved`,
           {

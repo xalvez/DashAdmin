@@ -6,7 +6,7 @@ export async function fetchDoctors(page: number, limit: number) {
   console.log("🔑 Access Token:", token);
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/doctors?page=${page}&limit=${limit}`,
+    `${process.env.NEXT_PUBLIC_ADMIN_DASHBOARD_API_URL}/admin/doctors?page=${page}&limit=${limit}`,
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -18,5 +18,6 @@ export async function fetchDoctors(page: number, limit: number) {
 
   console.log("📦 Doctors API Response:", data);
 
-  return data;
+  // ✅ return the actual doctors array
+  return data.doctors.data;
 }

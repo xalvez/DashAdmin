@@ -22,7 +22,13 @@ export function useDoctors(page: number, limit: number) {
 
       console.log("📥 Doctors received:", res);
 
-      setDoctors((prev) => [...prev, ...(res.data as Doctor[])]);
+      // append new page safely
+      setDoctors((prev) => {
+        const newDoctors = res.filter(
+          (d: Doctor) => !prev.some((p) => p.doctorId === d.doctorId)
+        );
+        return [...prev, ...newDoctors];
+      });
 
     } catch (err) {
       console.error("❌ Doctor fetch error:", err);

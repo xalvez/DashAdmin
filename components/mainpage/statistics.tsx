@@ -24,7 +24,7 @@ export default function Statistics() {
           console.error("CRITICAL: NEXT_PUBLIC_STATS_API_URL is undefined!");
         }
 
-        const token = localStorage.getItem("token");
+        const token = localStorage.getItem("accessToken");
         console.log("Token exists:", !!token);
 
         const response = await fetch(fullUrl, {

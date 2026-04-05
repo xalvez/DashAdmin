@@ -10,12 +10,12 @@ import PostsView from "@/components/media/PostsView";
 import GalleryView from "@/components/media/GalleryView";
 import { Doctor } from "@/types/doctor";
 
-type StatusFilter = "pending" | "approved" | "refused" | "all";
+type StatusFilter = "pending" | "approved" | "rejected" | "all";
 type ViewType = "posts" | "gallery";
 
 export default function AdminMediaDashboard() {
-  const [selectedDocId, setSelectedDocId] = useState<string>("all");
-  const [selectedDoctorName, setSelectedDoctorName] = useState<string>("الكل");
+  const [selectedDocId, setSelectedDocId] = useState<string>("");
+  const [selectedDoctorName, setSelectedDoctorName] = useState<string>("");
 
   const [view, setView] = useState<ViewType>("posts");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("pending");
@@ -26,14 +26,14 @@ export default function AdminMediaDashboard() {
     { id: "all", label: "الكل" },
     { id: "pending", label: "قيد المراجعة" },
     { id: "approved", label: "مقبول" },
-    { id: "refused", label: "مرفوض" },
+    { id: "rejected", label: "مرفوض" },
   ];
 
   const handleDoctorSelect = (doctor: Doctor) => {
     console.log("👨‍⚕️ Selected doctor:", doctor);
 
     setSelectedDocId(doctor.doctorId);
-    setSelectedDoctorName(doctor.firstName );
+    setSelectedDoctorName(doctor.firstName);
   };
 
   return (
@@ -65,7 +65,7 @@ export default function AdminMediaDashboard() {
                 <div className="flex bg-slate-50 p-1.5 rounded-2xl gap-2 w-full md:w-auto">
                   <button
                     onClick={() => setView("posts")}
-                    className={`flex-1 md:flex-none px-8 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
+                    className={`flex-1 md:flex-none px-8 py-2.5 cursor-pointer rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                       view === "posts"
                         ? "bg-white text-slate-900 shadow-sm"
                         : "text-slate-400"
@@ -77,7 +77,7 @@ export default function AdminMediaDashboard() {
 
                   <button
                     onClick={() => setView("gallery")}
-                    className={`flex-1 md:flex-none px-8 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
+                    className={`flex-1 md:flex-none px-8 py-2.5 cursor-pointer rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                       view === "gallery"
                         ? "bg-white text-slate-900 shadow-sm"
                         : "text-slate-400"
@@ -123,11 +123,12 @@ export default function AdminMediaDashboard() {
                     sortOrder={sortOrder}
                     status={statusFilter === "all" ? undefined : statusFilter}
                     doctorId={selectedDocId}
+                    doctorName={selectedDoctorName}
                   />
                 ) : (
                   <GalleryView
                     sortOrder={sortOrder}
-                    status={statusFilter}
+                    status={statusFilter === "all" ? undefined : statusFilter}
                     doctorId={selectedDocId}
                     style={{ minHeight: "400px" }}
                   />
