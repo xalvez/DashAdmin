@@ -58,7 +58,7 @@ export default function DoctorsPage() {
           <div className="flex flex-col h-full w-full">
             {/* STICKY HEADER & INTEGRATED FILTERS */}
             <header className="  backdrop-blur-xl border-b border-slate-100 sticky top-0 z-30 px-8 py-6">
-              <div className="max-w-[1600px] mx-auto space-y-6">
+              <div className="max-w-400 mx-auto space-y-6">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 bg-[#0f2a44] rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-900/20">
@@ -69,7 +69,7 @@ export default function DoctorsPage() {
                     </div>
                   </div>
 
-                  <div className="w-full lg:w-[450px]">
+                  <div className="w-full lg:w-112.5">
                     <SearchInput 
                       value={searchQuery} 
                       onChange={setSearchQuery}
@@ -101,7 +101,7 @@ export default function DoctorsPage() {
 
             {/* SCROLLABLE GRID CONTAINER */}
             <div className="flex-1 overflow-y-auto p-8 custom-scrollbar bg-slate-50/30">
-              <div className="max-w-[1600px] mx-auto">
+              <div className="max-w-400 mx-auto">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}

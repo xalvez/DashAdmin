@@ -92,7 +92,7 @@ export default function UserGrid({ onDoctorClick }: UserGridProps) {
             name={doctor.fullName}
             specialty={doctor.privateSpecialization.replace("_", " ")}
             location={`${doctor.city}، ${doctor.subcity}`}
-            experience="عضو جديد" // Or calculate based on doctor.createdAt
+            experience="عضو جديد" 
             progress={doctor.profileCompletionPercentage}
             image={getAvatar(doctor)}
             onClick={() => onDoctorClick && onDoctorClick(doctor)}
