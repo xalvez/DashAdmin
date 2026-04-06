@@ -5,6 +5,8 @@ import { Tajawal } from "next/font/google";
 import { Almarai } from "next/font/google";
 import { Readex_Pro } from "next/font/google";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Toaster } from "sonner";
+
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -64,6 +66,7 @@ export default function RootLayout({
         className={`${tajawal.className} min-h-full flex flex-col bg-[#f4f7fe]`}
       >
         {children}
+         <Toaster richColors position="top-center" />
       </body>
     </html>
   );

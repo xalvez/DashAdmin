@@ -1,4 +1,6 @@
 "use client";
+
+import React, { useState } from 'react';
 import { Bell, UserPlus } from "lucide-react";
 import {
   Dialog,
@@ -8,9 +10,12 @@ import {
   DialogHeader,
   DialogDescription,
 } from "@/components/ui/dialog";
-import UserForm from "./UserForm";
+// import { UserForm } from "./DoctorForm";
+import { Button } from "@/components/ui/button";
+import { DoctorForm } from './DoctorForm';
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
   return (
     <div
       className="bg-white px-4 md:px-8 py-4 flex justify-between items-center border-b border-gray-100"
@@ -20,23 +25,34 @@ export default function Navbar() {
       <h1 className="font-black text-lg md:text-2xl text-black truncate ml-4">
         مرحباً بعودتك
       </h1>
-
+ 
+      
       <div className="flex items-center gap-3 md:gap-6">
         <Dialog>
           <DialogTrigger asChild>
-            <button className="flex items-center gap-2 bg-[#14b8a6] hover:bg-[#0d9488] text-white px-4 md:px-6 py-2.5 md:py-3 rounded-2xl font-bold transition-all shadow-sm active:scale-95">
+            <button className="flex items-center gap-2 cursor-pointer bg-[#14b8a6] hover:bg-[#0d9488] text-white px-4 md:px-6 py-2.5 md:py-3 rounded-2xl font-bold transition-all shadow-sm active:scale-95">
               <UserPlus size={18} />
               <span className="hidden sm:inline">اضافة مستخدم جديد</span>
             </button>
           </DialogTrigger>
+          <DialogContent className="w-[95vw] sm:max-w-[720px] p-0 border-none rounded-3xl overflow-hidden bg-white shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
+            {/* HEADER */}
+            <div className="px-6 py-5 border-b bg-white sticky top-0 z-10">
+              <DialogHeader className="space-y-1 text-right">
+                <DialogTitle className="text-lg font-semibold text-gray-900">
+                  إضافة طبيب جديد
+                </DialogTitle>
+                <DialogDescription className="text-sm text-gray-500">
+                  قم بإدخال بيانات الطبيب بشكل كامل
+                </DialogDescription>
+              </DialogHeader>
+            </div>
 
-          <DialogContent className="w-[95vw] sm:max-w-[650px] p-0 border-none rounded-3xl overflow-hidden bg-white">
-            <DialogHeader className="sr-only">
-              <DialogTitle>اضافة مستخدم جديد</DialogTitle>
-              <DialogDescription>نموذج إضافة مستخدم جديد</DialogDescription>
-            </DialogHeader>
-            <div className="max-h-[85vh] overflow-y-auto p-2">
-              <UserForm />
+            {/* BODY */}
+            <div className="bg-[#f8fafc]">
+              <div className="max-h-[80vh] overflow-y-auto px-6 py-6">
+                {/* <UserForm /> */}<DoctorForm onClose={() => setOpen(false)} />
+              </div>
             </div>
           </DialogContent>
         </Dialog>
