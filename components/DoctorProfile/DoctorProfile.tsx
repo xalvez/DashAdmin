@@ -2,19 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  MapPin,
-  Phone,
-  ArrowRight,
-  Calendar,
-  Award,
-  Image as ImageIcon,
-  FileText,
-  ShieldCheck,
-  CheckCircle2,
-  Percent,
-  Clock,
-} from "lucide-react";
+
 
 interface Props {
   doctor: any; // Data passed from UserGrid after clicking "زيارة الملف الشخصي"
